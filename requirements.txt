@@ -15,9 +15,12 @@
 #   sh .agents/skills/lemo-opuscar/scripts/setup.sh deps
 #
 # Skill provenance:
-# - 17 skills are tracked in skills-lock.json.
+# - 18 skills are tracked in skills-lock.json (including video-shotcraft from Vincentwei1021/video-shotcraft).
 # - shot-director and still-to-film are from https://github.com/AustinZ21/cinematic-skills
 #   (committed directly under .agents/skills/).
+# - claude-animation-base is from https://github.com/JohnHeibel/ClaudeAnimationBase
+#   (wrapped with SKILL.md under .agents/skills/claude-animation-base/).
+# - librosa, react-postprocessing, and react-three-rapier are workspace skills under .agents/skills/.
 
 playwright
 yt-dlp[default,curl-cffi]
@@ -28,4 +31,5 @@ pillow
 opencv-python-headless>=4.8,<5
 soundfile
 soxr
+librosa
 fonttools
