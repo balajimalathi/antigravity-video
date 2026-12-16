@@ -1,0 +1,31 @@
+# Python 3.11+ dependencies for workspace skills (.agents/skills/).
+# Note: .venv/ is gitignored; recreate it after cloning with:
+#   uv venv .venv --python 3.11
+#   uv pip install --python .venv/Scripts/python.exe -r requirements.txt
+#
+# On Python <= 3.12, rea-video[ocr] pulls in opencv-python alongside opencv-python-headless;
+# clean up the duplicate cv2 package with:
+#   uv pip uninstall --python .venv/Scripts/python.exe opencv-python
+#   uv pip install --python .venv/Scripts/python.exe --reinstall --no-deps "opencv-python-headless>=4.8,<5"
+#
+# Browser binary for webapp-testing:
+#   .venv/Scripts/playwright.exe install chromium
+#
+# Lemo-Opuscar library & core tier (run via Git Bash on Windows):
+#   sh .agents/skills/lemo-opuscar/scripts/setup.sh deps
+#
+# Skill provenance:
+# - 17 skills are tracked in skills-lock.json.
+# - shot-director and still-to-film are from https://github.com/AustinZ21/cinematic-skills
+#   (committed directly under .agents/skills/).
+
+playwright
+yt-dlp[default,curl-cffi]
+rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video
+numpy
+scipy
+pillow
+opencv-python-headless>=4.8,<5
+soundfile
+soxr
+fonttools
